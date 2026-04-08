@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>نظام الاختبارات الإلكتروني - مدارس البطريركية اللاتينية</title>
+    <style>
+        /* جميع الأنماط الأصلية (تم الحفاظ عليها بالكامل) */
+        :root {
+            --primary-dark: #1a1a2e;
+            --secondary-dark: #16213e;
+            --accent-dark: #0f3460;
+            --gray-bg: #2d3047;
+            --gray-light: #4a4e69;
+            --gray-lighter: #6d6f8a;
+            --yellow-primary: #FFD700;
+            --yellow-secondary: #FFC107;
+            --red-primary: #ff6b6b;
+            --red-secondary: #ff5252;
+            --green-primary: #4CAF50;
+            --green-secondary: #2E7D32;
+            --blue-primary: #2196F3;
+            --blue-secondary: #1976D32;
+            --white: #ffffff;
+            --off-white: #f8f9fa;
+            --gradient-dark: linear-gradient(to right, var(--primary-dark), var(--secondary-dark));
+            --gradient-yellow: linear-gradient(to right, var(--yellow-primary), var(--yellow-secondary));
+            --gradient-red: linear-gradient(to right, var(--red-primary), var(--red-secondary));
+            --gradient-green: linear-gradient(to right, var(--green-primary), var(--green-secondary));
+            --gradient-blue: linear-gradient(to right, var(--blue-primary), var(--blue-secondary));
+            --gradient-gray: linear-gradient(to right, var(--gray-light), var(--gray-lighter));
+            --gradient-accent: linear-gradient(to right, var(--accent-dark), #1e3a8a);
+            --chemistry-kinetic: linear-gradient(135deg, #ff9800, #ff5722);
+            --chemistry-electric: linear-gradient(135deg, #9c27b0, #673ab7);
+            --chemistry-organic: linear-gradient(135deg, #4caf50, #2e7d32);
+            --pdf-color: linear-gradient(135deg, #d32f2f, #b71c1c);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary-dark);
+            color: var(--off-white);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: var(--gradient-dark);
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-yellow);
+            animation: slideHeader 3s infinite;
+        }
+        
+        @keyframes slideHeader {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-direction: column;
+        }
+        
+        .logo-img {
+            max-width: 120px;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+        
+        .school-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: var(--yellow-primary);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .school-subtitle {
+            font-size: 1.1rem;
+            color: var(--white);
+            opacity: 0.9;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: var(--gradient-yellow);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, var(--accent-dark), var(--secondary-dark));
+            color: var(--yellow-primary);
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid var(--yellow-primary);
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-message::before {
+            content: '🎉';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 4rem;
+            opacity: 0.1;
+            transform: rotate(15deg);
+        }
+        
+        .welcome-message::after {
+            content: '🎓';
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            font-size: 4rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+        
+        .welcome-title {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .main-menu {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .grade-card {
+            background: var(--gradient-gray);
+            border-radius: 15px;
+            padding: 30px;
+            width: 300px;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+        
+        .grade-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-yellow);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .grade-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .grade-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+            border-color: var(--yellow-primary);
+        }
+        
+        .grade-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+        }
+        
+        .first-grade .grade-icon {
+            color: var(--yellow-primary);
+        }
+        
+        .second-grade .grade-icon {
+            color: var(--red-primary);
+        }
+        
+        .grade-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+        
+        .grade-card p {
+            color: var(--gray-lighter);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--gradient-yellow);
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 215, 0, 0.4);
+            background: linear-gradient(to right, #ffea00, #ffc107);
+        }
+        
+        .subjects-container, .units-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .subject-circle, .unit-circle {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+        
+        .subject-circle::before, .unit-circle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+            z-index: -1;
+        }
+        
+        .subject-circle:hover, .unit-circle:hover {
+            transform: scale(1.08) rotate(5deg);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+        }
+        
+        .subject-icon, .unit-icon {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .subject-title, .unit-title {
+            font-size: 1rem;
+            line-height: 1.3;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .question-bank-circle {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            margin: 10px;
+            text-decoration: none;
+            z-index: 2;
+        }
+        
+        .question-bank-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.4);
+        }
+        
+        .bank-icon {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+        }
+        
+        .bank-title {
+            font-size: 0.9rem;
+            line-height: 1.2;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .question-bank-circles-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .subject-history { background: linear-gradient(135deg, #8D6E63, #5D4037); }
+        .subject-arabic { background: linear-gradient(135deg, #FF9800, #F57C00); }
+        .subject-english { background: linear-gradient(135deg, #F44336, #C62828); }
+        .subject-islamic { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .subject-math { background: linear-gradient(135deg, #7E57C2, #5E35B1); }
+        .subject-physics { background: linear-gradient(135deg, #FF9800, #FF5722); }
+        .subject-chemistry { background: linear-gradient(135deg, #00BCD4, #0097A7); }
+        .subject-biology { background: linear-gradient(135deg, #4CAF50, #388E3C); }
+        .subject-geology { background: linear-gradient(135deg, #795548, #5D4037); }
+        .subject-business { background: linear-gradient(135deg, #2196F3, #1565C0); }
+        .subject-geography { background: linear-gradient(135deg, #00BCD4, #00838F); }
+        .subject-psychology { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+        .subject-literature { background: linear-gradient(135deg, #FF9800, #EF6C00); }
+        .subject-grammar { background: linear-gradient(135deg, #FFC107, #FF8F00); }
+        .subject-finance { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .subject-philosophy { background: linear-gradient(135deg, #3F51B5, #283593); }
+        
+        .unit-history { background: linear-gradient(135deg, #8D6E63, #5D4037); }
+        .unit-literature { background: linear-gradient(135deg, #FF9800, #F57C00); }
+        .unit-english { background: linear-gradient(135deg, #F44336, #C62828); }
+        .unit-islamic { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .unit-math { background: linear-gradient(135deg, #7E57C2, #5E35B1); }
+        .unit-physics { background: linear-gradient(135deg, #FF9800, #FF5722); }
+        .unit-chemistry { background: linear-gradient(135deg, #00BCD4, #0097A7); }
+        .unit-biology { background: linear-gradient(135deg, #4CAF50, #388E3C); }
+        .unit-geology { background: linear-gradient(135deg, #795548, #5D4037); }
+        .unit-business { background: linear-gradient(135deg, #2196F3, #1565C0); }
+        .unit-geography { background: linear-gradient(135deg, #00BCD4, #00838F); }
+        .unit-psychology { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+        .unit-grammar { background: linear-gradient(135deg, #FFC107, #FF8F00); }
+        .unit-finance { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .unit-philosophy { background: linear-gradient(135deg, #3F51B0, #283590); }
+        .unit-chemistry-kinetic { background: var(--chemistry-kinetic); }
+        .unit-chemistry-electric { background: var(--chemistry-electric); }
+        .unit-chemistry-organic { background: var(--chemistry-organic); }
+        
+        .bank-history { background: linear-gradient(135deg, #8D6E63, #5D4037); }
+        .bank-islamic { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .bank-arabic { background: linear-gradient(135deg, #FF9800, #F57C00); }
+        .bank-math { background: linear-gradient(135deg, #7E57C2, #5E35B1); }
+        .bank-science { background: linear-gradient(135deg, #EC407A, #D81B60); }
+        .bank-business { background: linear-gradient(135deg, #2196F3, #1565C0); }
+        .bank-english { background: linear-gradient(135deg, #F44336, #C62828); }
+        .bank-literature { background: linear-gradient(135deg, #8D6E63, #6D4C41); }
+        .bank-geography { background: linear-gradient(135deg, #00BCD4, #00838F); }
+        .bank-ministry { 
+            background: linear-gradient(135deg, #1565C0, #0D47A1);
+            border: 2px solid var(--yellow-primary);
+            animation: glow 2s infinite alternate;
+        }
+        .unit-pdf { background: var(--pdf-color); }
+        .bank-psychology { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+        .bank-grammar { background: linear-gradient(135deg, #FFC107, #FF8F00); }
+        .bank-finance { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .bank-philosophy { background: linear-gradient(135deg, #3F51B5, #283593); }
+        .bank-kinetic { background: linear-gradient(135deg, #ff9800, #f44336); }
+        .bank-environment { background: linear-gradient(135deg, #2e7d32, #1b5e20); }
+        .bank-crowd { background: linear-gradient(135deg, #7b1fa2, #4a148c); }
+        .bank-nasab { background: linear-gradient(135deg, #ff6f00, #ff8f00); }
+        .bank-weather { background: linear-gradient(135deg, #0288d1, #01579b); }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 10px var(--yellow-primary); }
+            to { box-shadow: 0 0 20px var(--yellow-primary), 0 0 30px rgba(255, 215, 0, 0.5); }
+        }
+        
+        .ministry-badge {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--yellow-primary);
+            color: #1565C0;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            z-index: 3;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+            color: var(--gray-lighter);
+            border-top: 1px solid var(--gray-light);
+            background: var(--secondary-dark);
+        }
+        
+        .back-btn {
+            background: var(--gradient-gray);
+            color: var(--white);
+            margin-right: 10px;
+        }
+        
+        .back-btn:hover {
+            background: var(--gradient-accent);
+        }
+        
+        /* أنماط الحلقات المربعة */
+        .square-unit {
+            width: 180px;
+            height: 180px;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            text-align: center;
+            padding: 15px;
+            position: relative;
+            overflow: hidden;
+            margin: 10px;
+            border: 3px solid transparent;
+            z-index: 2;
+        }
+        
+        .square-unit:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+            border-color: var(--yellow-primary);
+        }
+        
+        .square-unit-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .square-unit-title {
+            font-size: 1rem;
+            line-height: 1.3;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .square-icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.2);
+            margin-bottom: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .large-icon {
+            font-size: 2.5rem;
+        }
+        
+        .float-animation {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .glow-border {
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .square-units-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .main-menu { flex-direction: column; align-items: center; }
+            .grade-card { width: 100%; max-width: 300px; }
+            .subject-circle, .unit-circle { width: 140px; height: 140px; }
+            .subject-icon, .unit-icon { font-size: 2.2rem; }
+            .subject-title, .unit-title { font-size: 0.85rem; }
+            .question-bank-circle { width: 140px; height: 140px; }
+            .bank-icon { font-size: 1.8rem; }
+            .welcome-title { font-size: 1.6rem; }
+            header h1 { font-size: 1.8rem; }
+            .logo-img { max-width: 80px; }
+            .school-title { font-size: 1.1rem; }
+        }
+        
+        /* أنماط إضافية للوحدات الجديدة */
+        .unit-political { background: linear-gradient(135deg, #1e88e5, #1565c0); }
+        .unit-economic { background: linear-gradient(135deg, #43a047, #2e7d32); }
+        .unit-social { background: linear-gradient(135deg, #8e24aa, #6a1b9a); }
+        .unit-education { background: linear-gradient(135deg, #f57c00, #e65100); }
+        .unit-palestine { background: linear-gradient(135deg, #e53935, #c62828); }
+        .unit-responsibility { background: linear-gradient(135deg, #00acc1, #00838f); }
+        .unit-mercy { background: linear-gradient(135deg, #8bc34a, #689f38); }
+        .unit-promise { background: linear-gradient(135deg, #ffb300, #ff8f00); }
+        .unit-fear { background: linear-gradient(135deg, #3949ab, #303f9f); }
+        .unit-living { background: linear-gradient(135deg, #5c6bc0, #3f51b5); }
+        .unit-fairness { background: linear-gradient(135deg, #26a69a, #00897b); }
+        .unit-digital { background: linear-gradient(135deg, #ab47bc, #8e24aa); }
+        .unit-emotions { background: linear-gradient(135deg, #ec407a, #d81b60); }
+        .unit-culture { background: linear-gradient(135deg, #ffa726, #ff9800); }
+        .unit-organization { background: linear-gradient(135deg, #7e57c2, #5e35b1); }
+        .unit-support { background: linear-gradient(135deg, #26c6da, #00acc1); }
+        .unit-digestion { background: linear-gradient(135deg, #42a5f5, #2196f3); }
+        .unit-excretion { background: linear-gradient(135deg, #66bb6a, #4caf50); }
+        .unit-immunity { background: linear-gradient(135deg, #ff7043, #ff5722); }
+        .unit-magnetism { background: linear-gradient(135deg, #9c27b0, #7b1fa2); }
+        .unit-ac { background: linear-gradient(135deg, #29b6f6, #0288d1); }
+        .unit-modern { background: linear-gradient(135deg, #78909c, #546e7a); }
+        .unit-nuclear { background: linear-gradient(135deg, #f44336, #d32f2f); }
+        .unit-galaxies { background: linear-gradient(135deg, #0d47a1, #1565c0); }
+        .unit-weather { background: linear-gradient(135deg, #4db6ac, #26a69a); }
+        .unit-earth { background: linear-gradient(135deg, #8d6e63, #795548); }
+        .unit-integration { background: linear-gradient(135deg, #7e57c2, #5e35b1); }
+        .unit-vectors { background: linear-gradient(135deg, #42a5f5, #2196f3); }
+        .unit-statistics { background: linear-gradient(135deg, #26a69a, #00897b); }
+        .unit-feelings { background: linear-gradient(135deg, #f06292, #ec407a); }
+        .unit-creativity { background: linear-gradient(135deg, #ba68c8, #ab47bc); }
+        .unit-crowd { background: linear-gradient(135deg, #4db6ac, #26a69a); }
+        .unit-unbelievable { background: linear-gradient(135deg, #ffb74d, #ffa726); }
+        .unit-ladder { background: linear-gradient(135deg, #a1887f, #8d6e63); }
+        .unit-rehabqdes { background: linear-gradient(135deg, #2c3e50, #3498db); }
+        .unit-african-lit { background: linear-gradient(135deg, #d35400, #e67e22); }
+        .unit-modern-values { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .unit-maqamat { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        .unit-arabic-ai { background: linear-gradient(135deg, #2980b9, #3498db); }
+    </style>
+</head>
+<body>
+    <!-- الصفحة الرئيسية -->
+    <div id="home-page">
+        <header>
+            <div class="container">
+                <div class="logo-container">
+                    <img src="https://i.ibb.co/gMbQ44xV/55.png" alt="شعار البطريركية اللاتينية" class="logo-img">
+                    <div class="school-title">الإدارة العامة لمدارس البطريركية اللاتينية - الأردن</div>
+                    <div class="school-subtitle">مدرسة البطريركية الثانوية المختلطة - مأدبا</div>
+                </div>
+                <h1>نظام الاختبارات الإلكتروني</h1>
+                <p>للمرحلة الثانوية - قسمي أول وثاني ثانوي | وصول مجاني بالكامل</p>
+            </div>
+        </header>
+        
+        <div class="container">
+            <div class="welcome-message">
+                <h2 class="welcome-title">🎓 مرحباً بكم في نظام الاختبارات المجاني 🎓</h2>
+                <p class="welcome-subtitle">نظام متكامل ومجاني للاختبارات والتدريب لطلاب المرحلة الثانوية - جميع المحتويات متاحة بدون قيود</p>
+            </div>
+            
+            <div class="main-menu">
+                <div class="grade-card first-grade">
+                    <div class="grade-icon">📚</div>
+                    <h2>أول ثانوي</h2>
+                    <p>اختبارات الصف الأول الثانوي في جميع المواد</p>
+                    <button class="btn" onclick="selectGrade('first')">الدخول إلى الاختبارات</button>
+                </div>
+                
+                <div class="grade-card second-grade">
+                    <div class="grade-icon">🎓</div>
+                    <h2>ثاني ثانوي</h2>
+                    <p>اختبارات الصف الثاني الثانوي في جميع المواد</p>
+                    <button class="btn" onclick="selectGrade('second')">الدخول إلى الاختبارات</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- باقي الصفحات (subjects, units, question-bank) -->
+    <div id="subjects-page" class="hidden"><header><div class="container"><h1 id="subjects-title">اختيار المادة</h1><p id="subjects-subtitle"></p></div></header><div class="container"><div class="subjects-container" id="subjects-container"></div><div style="text-align:center;margin-top:30px;"><button class="btn" onclick="goToHomePage()">العودة إلى الرئيسية</button></div></div></div>
+    <div id="units-page" class="hidden"><header><div class="container"><h1 id="units-title">وحدات المادة</h1><p id="units-subtitle"></p></div></header><div class="container"><div class="units-container" id="units-list"></div><div style="text-align:center;margin-top:30px;"><button class="btn back-btn" onclick="goToSubjectsPage()">العودة للمواد</button><button class="btn" onclick="goToHomePage()">الرئيسية</button></div></div></div>
+    <div id="question-bank-page" class="hidden"><header><div class="container"><h1 id="question-bank-title">بنك أسئلة</h1><p id="question-bank-subtitle"></p></div></header><div class="container"><div class="subscription-info"><h3 id="question-bank-unit"></h3><p>اختر أحد بنوك الأسئلة التالية:</p><div id="question-bank-circles" class="question-bank-circles-container"></div></div><div style="text-align:center;margin-top:30px;"><button class="btn back-btn" onclick="goToUnitsPage()">العودة للوحدات</button><button class="btn" onclick="goToSubjectsPage()">العودة للمواد</button></div></div></div>
+
+    <footer><div class="container"><p>نظام الاختبارات الإلكتروني - مدارس البطريركية اللاتينية - جميع الحقوق محفوظة &copy; 2025</p><p style="font-size:0.9em;">نسخة مجانية بالكامل | خدمة تعليمية مفتوحة للجميع</p></div></footer>
+
+    <script>
+        // ====================== البيانات الكاملة مع الحفاظ على جميع الروابط الأصلية ======================
+        const subjectsData = {
+            first: [
+                { id: 1, name: "تاريخ الأردن", icon: "🏛️", className: "subject-history" },
+                { id: 2, name: "العربية لغتي", icon: "📖", className: "subject-arabic" },
+                { id: 3, name: "اللغة الإنجليزية", icon: "🔤", className: "subject-english" },
+                { id: 4, name: "التربية الإسلامية", icon: "🕌", className: "subject-islamic" }
+            ],
+            second: [
+                { id: 1, name: "الرياضيات المتقدم", icon: "∫", className: "subject-math" },
+                { id: 2, name: "الفيزياء", icon: "⚛️", className: "subject-physics" },
+                { id: 3, name: "الكيمياء", icon: "🧪", className: "subject-chemistry" },
+                { id: 4, name: "العلوم الحياتية", icon: "🔬", className: "subject-biology" },
+                { id: 5, name: "علوم الأرض والبيئة", icon: "🌍", className: "subject-geology" },
+                { id: 6, name: "الرياضيات/الأعمال", icon: "📊", className: "subject-business" },
+                { id: 7, name: "اللغة الإنجليزية", icon: "🔤", className: "subject-english" },
+                { id: 8, name: "التربية الإسلامية", icon: "🕌", className: "subject-islamic" },
+                { id: 9, name: "الجغرافيا", icon: "🗺️", className: "subject-geography" },
+                { id: 10, name: "علم النفس والاجتماع", icon: "🧠", className: "subject-psychology" },
+                { id: 11, name: "كتاب الأدب", icon: "📚", className: "subject-literature" },
+                { id: 12, name: "كتاب النحو والصرف وموسيقا الشعر", icon: "🎵", className: "subject-grammar" },
+                { id: 13, name: "الثقافة المالية", icon: "💸", className: "subject-finance" },
+                { id: 14, name: "التاريخ", icon: "📜", className: "subject-history" },
+                { id: 15, name: "الفلسفة", icon: "🤔", className: "subject-philosophy" }
+            ]
+        };
+        
+        // بيانات الوحدات كاملة (جميع الوحدات مع الروابط الأصلية)
+        const unitsData = {
+            "first": {
+                "تاريخ الأردن": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1EKYRGlkhsMv-Goy188KHRNN8eA1X08t2?usp=drive_link" },
+                    { id: 2, name: "الأردن في العصور القديمة", icon: "🏺", className: "unit-history", hasQuestionBank: true },
+                    { id: 3, name: "الأردن في العصور الإسلامية", icon: "🕌", className: "unit-history", hasQuestionBank: true },
+                    { id: 4, name: "الأردن في العصر الحديث", icon: "🏙️", className: "unit-history", hasQuestionBank: true },
+                    { id: 5, name: "الحياة السياسية", icon: "⚖️", className: "unit-political", hasQuestionBank: true, isSquare: true },
+                    { id: 6, name: "الحياة الاقتصادية", icon: "📊", className: "unit-economic", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "الحياة الاجتماعية", icon: "👥", className: "unit-social", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "التعليم والثقافة", icon: "🎓", className: "unit-education", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "الأردن والقضية الفلسطينية", icon: "🇵🇸", className: "unit-palestine", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "العربية لغتي": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "القيم الإنسانية في القرآن", icon: "📖", className: "unit-literature", hasQuestionBank: true },
+                    { id: 3, name: "في حب الوطن", icon: "❤️", className: "unit-literature", hasQuestionBank: true },
+                    { id: 4, name: "أمراض العصر", icon: "🏥", className: "unit-literature", hasQuestionBank: true },
+                    { id: 5, name: "الإعلام الرقمي", icon: "📱", className: "unit-literature", hasQuestionBank: true },
+                    { id: 6, name: "التعليم التقني بوابة المستقبل", icon: "🔮", className: "unit-literature", hasQuestionBank: true },
+                    { id: 7, name: "في رحاب القدس", icon: "🕌", className: "unit-rehabqdes", hasQuestionBank: true },
+                    { id: 8, name: "من الأدب الأفريقي", icon: "🌍", className: "unit-african-lit", hasQuestionBank: true },
+                    { id: 9, name: "من القيم الإنسانية في الأدب الحديث", icon: "💝", className: "unit-modern-values", hasQuestionBank: true },
+                    { id: 10, name: "فن المقامات", icon: "🎭", className: "unit-maqamat", hasQuestionBank: true },
+                    { id: 11, name: "الذكاء الاصطناعي", icon: "🤖", className: "unit-arabic-ai", hasQuestionBank: true },
+                    { id: 12, name: "وزارة واختبارات", icon: "⭐", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "اللغة الإنجليزية": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1iitWWiFYlwW7haR_lQZ_9msu6uancmS7?usp=drive_link" },
+                    { id: 2, name: "Get the message", icon: "💬", className: "unit-english", hasQuestionBank: true },
+                    { id: 3, name: "Looking ahead", icon: "🔭", className: "unit-english", hasQuestionBank: true },
+                    { id: 4, name: "Influences", icon: "👥", className: "unit-english", hasQuestionBank: true },
+                    { id: 5, name: "Inside story", icon: "📖", className: "unit-english", hasQuestionBank: true },
+                    { id: 6, name: "Making sense of the senses", icon: "👁️", className: "unit-english", hasQuestionBank: true },
+                    { id: 7, name: "Where we live", icon: "🏠", className: "unit-living", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "Is it fair?", icon: "⚖️", className: "unit-fairness", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "Digital perspectives", icon: "💻", className: "unit-digital", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "Highs and lows", icon: "📈", className: "unit-emotions", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "Culture vulture", icon: "🎭", className: "unit-culture", hasQuestionBank: true, isSquare: true },
+                    { id: 12, name: "وزارة واختبارات", icon: "⭐", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "التربية الإسلامية": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1nFHKLVzp_Vs7gNgSDE2VUY4_cS12B6Ew?usp=drive_link" },
+                    { id: 2, name: "اختبارات وملخصات ووزارة", icon: "📚", className: "bank-ministry", hasQuestionBank: true, isMinistry: true },
+                    { id: 3, name: "واعتصموا بحبل الله جميعا", icon: "🕋", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 4, name: "وجعلناكم شعوبا وقبائل لتعارفو", icon: "🤝", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 5, name: "وقل جاء الحق وزهق الباطل", icon: "⚖️", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 6, name: "لتسكنوا إليها", icon: "🏡", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 7, name: "لا يكلف الله نفسا إلا وسعها", icon: "⚖️", className: "unit-responsibility", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "وما أرسلناك إلا رحمة للعالمين", icon: "🕊️", className: "unit-mercy", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "وبعهد الله أوفوا", icon: "🤲", className: "unit-promise", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "يا أيها الناس اتقوا ربكم", icon: "☪️", className: "unit-fear", hasQuestionBank: true, isSquare: true }
+                ]
+            },
+            "second": {
+                "الرياضيات المتقدم": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "المتطابقات والمعادلات المثلثية", icon: "θ", className: "unit-math", hasQuestionBank: true },
+                    { id: 3, name: "التفاضل وتطبيقاته", icon: "𝑑", className: "unit-math", hasQuestionBank: true },
+                    { id: 4, name: "الأعداد المركبة", icon: "𝑖", className: "unit-math", hasQuestionBank: true },
+                    { id: 5, name: "التكامل", icon: "∫", className: "unit-integration", hasQuestionBank: true, isSquare: true },
+                    { id: 6, name: "المتجهات", icon: "↗️", className: "unit-vectors", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "الإحصاء والاحتمالات", icon: "📊", className: "unit-statistics", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "الفيزياء": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "الزخم الخطي والتصادمات", icon: "⚡", className: "unit-physics", hasQuestionBank: true },
+                    { id: 3, name: "الحركة الدورانية", icon: "🔄", className: "unit-physics", hasQuestionBank: true },
+                    { id: 4, name: "الكهرباء السكونية", icon: "⚡", className: "unit-physics", hasQuestionBank: true },
+                    { id: 5, name: "التيار الكهربائي", icon: "🔌", className: "unit-physics", hasQuestionBank: true },
+                    { id: 6, name: "المغناطيسية", icon: "🧲", className: "unit-magnetism", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "التيار المتردد والدارات الإلكترونية", icon: "🔌", className: "unit-ac", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "الفيزياء الحديثة", icon: "⚛️", className: "unit-modern", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "الفيزياء النووية", icon: "☢️", className: "unit-nuclear", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "الكيمياء": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1oj_mlSfBPQ4K4z2QmToE9-qIDT3fncEm?usp=drive_link" },
+                    { id: 2, name: "الكيمياء الحركية", icon: "⚗️", className: "unit-chemistry-kinetic", hasQuestionBank: true },
+                    { id: 3, name: "الكيمياء الكهربائية", icon: "🔋", className: "unit-chemistry-electric", hasQuestionBank: true },
+                    { id: 4, name: "الكيمياء العضوية", icon: "🧬", className: "unit-chemistry-organic", hasQuestionBank: true },
+                    { id: 5, name: "الاتزان الكيميائي", icon: "⚖️", className: "unit-chemistry", hasQuestionBank: true },
+                    { id: 6, name: "الحموض والقواعد وتطبيقاتها", icon: "🧬", className: "unit-chemistry", hasQuestionBank: true },
+                    { id: 7, name: "حالات المادة", icon: "🧊", className: "unit-chemistry", hasQuestionBank: true },
+                    { id: 8, name: "المحاليل", icon: "🧪", className: "unit-chemistry", hasQuestionBank: true },
+                    { id: 9, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "العلوم الحياتية": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1LpZOV-Zhy6nrGVzfBziBjHCM8Svifwfs?usp=drive_link" },
+                    { id: 2, name: "كيمياء الحياة", icon: "🧬", className: "unit-biology", hasQuestionBank: true },
+                    { id: 3, name: "دورة الخلية وتصنيع البروتين", icon: "🔄", className: "unit-biology", hasQuestionBank: true },
+                    { id: 4, name: "الوراثة", icon: "🧬", className: "unit-biology", hasQuestionBank: true },
+                    { id: 5, name: "التكنولوجيا الحيوية", icon: "🔬", className: "unit-biology", hasQuestionBank: true },
+                    { id: 6, name: "التنظيم والاتزان", icon: "⚖️", className: "unit-organization", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "الدعامة والحركة", icon: "💪", className: "unit-support", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "الهضم والنقل وتبادل الغازات", icon: "🌬️", className: "unit-digestion", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "الإخراج والتكاثر", icon: "🔄", className: "unit-excretion", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "المناعة والمضادات الحيوية", icon: "🛡️", className: "unit-immunity", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "علوم الأرض والبيئة": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1vCNXhoA-NTBvTtBBSZEJm6tYfn1Oi-eN?usp=drive_link" },
+                    { id: 2, name: "الوقود الأحفوري والبيئة", icon: "⛽", className: "unit-geology", hasQuestionBank: true },
+                    { id: 3, name: "التراكيب الجيولوجية", icon: "⛰️", className: "unit-geology", hasQuestionBank: true },
+                    { id: 4, name: "الصفائح التكتونية", icon: "🌋", className: "unit-geology", hasQuestionBank: true },
+                    { id: 5, name: "الاستكشاف الجيولوجي", icon: "🔍", className: "unit-geology", hasQuestionBank: true },
+                    { id: 6, name: "المجرات ونشأة الكون", icon: "🌌", className: "unit-galaxies", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "أحوال الطقس القاسية", icon: "🌪️", className: "unit-weather", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "تاريخ الأرض", icon: "⏳", className: "unit-earth", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "الرياضيات/الأعمال": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "المصفوفات", icon: "📊", className: "unit-business", hasQuestionBank: true },
+                    { id: 3, name: "الخوارزميات ونظرية المخططات", icon: "📈", className: "unit-business", hasQuestionBank: true },
+                    { id: 4, name: "البرمجة الخطية", icon: "💻", className: "unit-business", hasQuestionBank: true },
+                    { id: 5, name: "أشكال الانتشار", icon: "📊", className: "unit-spread", hasQuestionBank: true, isSquare: true },
+                    { id: 6, name: "التوزيعات الاحتمالية", icon: "🎲", className: "unit-distributions", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "الإحصاء الاستدلالي", icon: "📈", className: "unit-inferential", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "اللغة الإنجليزية": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1DNgeHs1nwVeowpWxh5_LsVdWE8nAOYyY?usp=drive_link" },
+                    { id: 2, name: "Identity", icon: "👤", className: "unit-english", hasQuestionBank: true },
+                    { id: 3, name: "On the move", icon: "🚗", className: "unit-english", hasQuestionBank: true },
+                    { id: 4, name: "Hard sell", icon: "💰", className: "unit-english", hasQuestionBank: true },
+                    { id: 5, name: "Tastes", icon: "🍽️", className: "unit-english", hasQuestionBank: true },
+                    { id: 6, name: "Do your best", icon: "🏆", className: "unit-english", hasQuestionBank: true },
+                    { id: 7, name: "Feels good", icon: "😊", className: "unit-feelings", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "The creative urge", icon: "🎨", className: "unit-creativity", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "Follow the crowd?", icon: "👥", className: "unit-crowd", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "Unbelievable", icon: "🤯", className: "unit-unbelievable", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "Up the ladder", icon: "📈", className: "unit-ladder", hasQuestionBank: true, isSquare: true },
+                    { id: 12, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "التربية الإسلامية": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1wi4zA5zy02yFLFj_A3HGKDx9zIsQny3J?usp=drive_link" },
+                    { id: 2, name: "علاقة الإنسان بربه", icon: "🕋", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 3, name: "علاقة الإنسان بنفسه", icon: "🧘", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 4, name: "علاقة الإنسان بمن حوله", icon: "👥", className: "unit-islamic", hasQuestionBank: true },
+                    { id: 5, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true },
+                    { id: 6, name: "علاقه الانسان بربه فصل صاني", icon: "🕋", className: "unit-islamic", hasQuestionBank: true, isNewUnit: true },
+                    { id: 7, name: "علاقه الانسان بنفسه فصل ثاني", icon: "🧘", className: "unit-islamic", hasQuestionBank: true, isNewUnit: true },
+                    { id: 8, name: "علاقه الانسان بمن حوله فصل ثاني", icon: "👥", className: "unit-islamic", hasQuestionBank: true, isNewUnit: true }
+                ],
+                "الجغرافيا": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1tv88mWFiGXDr9yV2Pnl0cR2QouiqSDnF?usp=drive_link" },
+                    { id: 2, name: "أشكال سطح الأرض", icon: "🗻", className: "unit-geography", hasQuestionBank: true },
+                    { id: 3, name: "الجغرافيا السياسية", icon: "🌍", className: "unit-geography", hasQuestionBank: true },
+                    { id: 4, name: "جغرافية السكان", icon: "👨‍👩‍👧‍👦", className: "unit-geography", hasQuestionBank: true },
+                    { id: 5, name: "المناخ", icon: "☀️", className: "unit-climate", hasQuestionBank: true, isSquare: true },
+                    { id: 6, name: "البيئة", icon: "🌳", className: "unit-environment", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "الجغرافيا الاقتصادية", icon: "💰", className: "unit-economic-geo", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "علم النفس والاجتماع": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "مدخل إلى علم النفس ودراسة السلوك الفردي", icon: "🧠", className: "unit-psychology", hasQuestionBank: true },
+                    { id: 3, name: "الأسس البيولوجية للسلوك الإنساني", icon: "🔬", className: "unit-psychology", hasQuestionBank: true },
+                    { id: 4, name: "نمو الإنسان: المراحل والخصائص", icon: "📈", className: "unit-psychology", hasQuestionBank: true },
+                    { id: 5, name: "التعلم والذاكرة", icon: "🎓", className: "unit-psychology", hasQuestionBank: true },
+                    { id: 6, name: "دافعية الإنسان وطرق تنميتها", icon: "🎯", className: "unit-motivation", hasQuestionBank: true, isSquare: true },
+                    { id: 7, name: "الشخصية وأنواعها", icon: "👤", className: "unit-personality", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "الذكاء والقدرات العقلية", icon: "🧠", className: "unit-intelligence", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "علم الاجتماع: المفهوم والأهمية", icon: "🏛️", className: "unit-sociology", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "الثقافة المجتمعية", icon: "🎭", className: "unit-culture-soc", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "التنشئة الاجتماعية", icon: "👨‍👩‍👧‍👦", className: "unit-socialization", hasQuestionBank: true, isSquare: true },
+                    { id: 12, name: "العلاقات والتفاعلات", icon: "🤝", className: "unit-relations", hasQuestionBank: true, isSquare: true },
+                    { id: 13, name: "قضايا معاصرة", icon: "📰", className: "unit-contemporary", hasQuestionBank: true, isSquare: true },
+                    { id: 14, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "كتاب الأدب": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/13MCalFktx1sKRrW2VW8XOrH4c2jDFG55?usp=drive_link" },
+                    { id: 2, name: "الأدب في العصر الجاهلي", icon: "🏜️", className: "unit-literature", hasQuestionBank: true },
+                    { id: 3, name: "الأدب في عصر صدر الإسلام والعصر الأموي", icon: "🕌", className: "unit-literature", hasQuestionBank: true },
+                    { id: 4, name: "الأدب في العصر العباسي", icon: "👑", className: "unit-literature", hasQuestionBank: true },
+                    { id: 5, name: "موضوعات خاصة في الأدب العباسي", icon: "📜", className: "unit-literature", hasQuestionBank: true },
+                    { id: 6, name: "الأدب في العصر الأندلسي", icon: "🏰", className: "unit-literature", hasQuestionBank: true },
+                    { id: 7, name: "الأدب في العصرين: الأيوبي والمملوكي", icon: "⚔️", className: "unit-literature", hasQuestionBank: true },
+                    { id: 8, name: "الأدب العربي الحديث", icon: "📚", className: "unit-literature", hasQuestionBank: true },
+                    { id: 9, name: "أساليب البلاغة", icon: "🎨", className: "unit-rhetoric", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "النقد الأدبي", icon: "📝", className: "unit-criticism", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "موضوعات نقدية", icon: "🔍", className: "unit-literary", hasQuestionBank: true, isSquare: true },
+                    { id: 12, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "كتاب النحو والصرف وموسيقا الشعر": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1wFcnvFk-LmjG9OOXvAoo8b1GQClMjjMY?usp=drive_link" },
+                    { id: 2, name: "المفعول المطلق", icon: "📝", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 3, name: "الممنوع من الصرف", icon: "🚫", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 4, name: "الاستثناء", icon: "❗", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 5, name: "الجمل التي لها محل من الإعراب", icon: "💬", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 6, name: "التعجب", icon: "😲", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 7, name: "الإضافة", icon: "➕", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 8, name: "موسيقا الشعر", icon: "🎵", className: "unit-grammar", hasQuestionBank: true },
+                    { id: 9, name: "من معاني زيادات الأفعال", icon: "🔤", className: "unit-verbs", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "التصغير", icon: "📏", className: "unit-diminutive", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "النسب", icon: "↔️", className: "unit-relation", hasQuestionBank: true, isSquare: true },
+                    { id: 12, name: "الإبدال", icon: "🔄", className: "unit-substitution", hasQuestionBank: true, isSquare: true },
+                    { id: 13, name: "الإعلال", icon: "⚠️", className: "unit-irregular", hasQuestionBank: true, isSquare: true },
+                    { id: 14, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "الثقافة المالية": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1wFcnvFk-LmjG9OOXvAoo8b1GQClMjjMY?usp=drive_link" },
+                    { id: 2, name: "الدورة المحاسبية", icon: "📊", className: "unit-finance", hasQuestionBank: true },
+                    { id: 3, name: "القوائم المالية", icon: "📈", className: "unit-finance", hasQuestionBank: true },
+                    { id: 4, name: "التحليل المالي", icon: "🔍", className: "unit-finance", hasQuestionBank: true },
+                    { id: 5, name: "الأسواق المالية", icon: "🏛️", className: "unit-finance", hasQuestionBank: true },
+                    { id: 6, name: "البنك المركزي الأردني", icon: "🏦", className: "unit-finance", hasQuestionBank: true },
+                    { id: 7, name: "المؤسسات المالية الدولية", icon: "🌍", className: "unit-international", hasQuestionBank: true, isSquare: true },
+                    { id: 8, name: "الاستدامة المالية", icon: "♻️", className: "unit-sustainability", hasQuestionBank: true, isSquare: true },
+                    { id: 9, name: "الذكاء الاصطناعي", icon: "🤖", className: "unit-ai", hasQuestionBank: true, isSquare: true },
+                    { id: 10, name: "السياسات الاقتصادية", icon: "📜", className: "unit-economic-policy", hasQuestionBank: true, isSquare: true },
+                    { id: 11, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "التاريخ": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "حضارات عالمية", icon: "🌎", className: "unit-history", hasQuestionBank: true },
+                    { id: 3, name: "الحضارة العربية الإسلامية", icon: "🕌", className: "unit-history", hasQuestionBank: true },
+                    { id: 4, name: "الاستعمار الأوروبي للبلاد العربية", icon: "⚓", className: "unit-history", hasQuestionBank: true },
+                    { id: 5, name: "حركات التحرر والاستقلال في الوطن العربي", icon: "✊", className: "unit-history", hasQuestionBank: true },
+                    { id: 6, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ],
+                "الفلسفة": [
+                    { id: 1, name: "ملفات PDF", icon: "📥", className: "unit-pdf", hasQuestionBank: false, isPDF: true, pdfUrl: "https://drive.google.com/drive/folders/1akQXeIuS2sYbAlkoo_h41diuJW0pxNt0?usp=drive_link" },
+                    { id: 2, name: "ما هي الفلسفة", icon: "🤔", className: "unit-philosophy", hasQuestionBank: true },
+                    { id: 3, name: "تاريخ الفلسفة", icon: "📜", className: "unit-philosophy", hasQuestionBank: true },
+                    { id: 4, name: "نظرية المعرفة", icon: "🧠", className: "unit-philosophy", hasQuestionBank: true },
+                    { id: 5, name: "المنطق والتفكير الناقد", icon: "💭", className: "unit-philosophy", hasQuestionBank: true },
+                    { id: 6, name: "وزارة واختبارات", icon: "🏛️", className: "bank-ministry", hasQuestionBank: true, isMinistry: true }
+                ]
+            }
+        };
+        
+        // بنوك الأسئلة (جميع الروابط الأصلية محفوظة بالكامل)
+        const questionBanks = {
+            "first": {
+                "تاريخ الأردن": {
+                    "الأردن في العصور القديمة": [
+                        { name: "بنك الأسئلة - الأردن في العصور القديمة", url: "https://tareek11.netlify.app/", icon: "🏺", className: "bank-history" },
+                        { name: "بنك الأسئلة 1", url: "https://sadd123.netlify.app/", icon: "🏺", className: "bank-history" },
+                        { name: "بنك الأسئلة 2", url: "https://sdf132.netlify.app/", icon: "🏺", className: "bank-history" },
+                        { name: "بنك الأسئلة - أنباط", url: "https://anbat111.netlify.app/", icon: "🏺", className: "bank-history" },
+                        { name: "بنك الأسئلة - يونان", url: "https://yonan111.netlify.app/", icon: "🏺", className: "bank-history" },
+                        { name: "بنك الأسئلة الجديد", url: "https://tareekkadeem.netlify.app/", icon: "🏺", className: "bank-history" }
+                    ],
+                    "الأردن في العصور الإسلامية": [
+                        { name: "بنك الأسئلة - الأردن في العصور الإسلامية", url: "https://tareeek111.netlify.app/", icon: "🕌", className: "bank-history" },
+                        { name: "بنك أسئلة - العصور الإسلامية 1", url: "https://tareeeh11.netlify.app/", icon: "🕌", className: "bank-history" },
+                        { name: "بنك أسئلة - العصور الإسلامية 2", url: "https://tareeeek11.netlify.app/", icon: "🕌", className: "bank-history" }
+                    ],
+                    "الأردن في العصر الحديث": [
+                        { name: "بنك الأسئلة - الأردن في العصر الحديث", url: "https://hadeesh11.netlify.app/", icon: "🏙️", className: "bank-history" }
+                    ],
+                    "الحياة السياسية": [
+                        { name: "بنك أسئلة الحياة السياسية 1", url: "https://syasya2.netlify.app/", icon: "⚖️", className: "bank-history" },
+                        { name: "بنك أسئلة الحياة السياسية 2", url: "https://sysya3.netlify.app/", icon: "⚖️", className: "bank-history" },
+                        { name: "بنك أسئلة الحياة السياسية 3", url: "https://syasya4.netlify.app/", icon: "⚖️", className: "bank-history" },
+                        { name: "بنك الأسئلة الحياة السياسية 4", url: "https://syasya6.netlify.app/", icon: "⚖️", className: "bank-history" },
+                        { name: "بنك الأسئلة الحياة السياسية 5", url: "https://syasya7.netlify.app/", icon: "⚖️", className: "bank-history" }
+                    ],
+                    "الحياة الاقتصادية": [
+                        { name: "بنك أسئلة الحياة الاقتصادية 1", url: "https://ektsadya1.netlify.app/", icon: "📊", className: "bank-history" },
+                        { name: "بنك أسئلة الحياة الاقتصادية 2", url: "https://ektsadya2.netlify.app/", icon: "📊", className: "bank-history" }
+                    ],
+                    "الحياة الاجتماعية": [
+                        { name: "بنك أسئلة الحياة الاجتماعية", url: "https://ejtmaaya.netlify.app/", icon: "👥", className: "bank-history" }
+                    ],
+                    "التعليم والثقافة": [
+                        { name: "بنك أسئلة التعليم والثقافة", url: "https://taaleem2.netlify.app/", icon: "🎓", className: "bank-history" }
+                    ],
+                    "الأردن والقضية الفلسطينية": [
+                        { name: "بنك أسئلة الأردن والقضية الفلسطينية", url: "https://plstine3.netlify.app/", icon: "🇵🇸", className: "bank-history" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "أسئلة الوزارة - تاريخ الأردن", url: "https://wez12.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "العربية لغتي": {
+                    "القيم الإنسانية في القرآن": [
+                        { name: "بنك أسئلة القيم الإنسانية 1", url: "https://tarek111.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 2", url: "https://kyam.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 3", url: "https://arab11.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 4", url: "https://arrab11.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 5", url: "https://aaarab11.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 6", url: "https://araaaabic11.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 7", url: "https://arrab111.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 8", url: "https://aaaabic11.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك أسئلة القيم الإنسانية 9", url: "https://arrabbic11.netlify.app/", icon: "📖", className: "bank-arabic" },
+                        { name: "بنك الأسئلة القيم الإنسانية 10", url: "https://aarb11.netlify.app/", icon: "📖", className: "bank-arabic" }
+                    ],
+                    "في حب الوطن": [
+                        { name: "في حب الوطن 1", url: "https://waten1.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "في حب الوطن 2", url: "https://waten2.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "في حب الوطن 3", url: "https://waten3.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "في حب الوطن 4", url: "https://waten4.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "في حب الوطن 5", url: "https://wat3n5.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "بنك أسئلة في حب الوطن 6", url: "https://waten6.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "بنك أسئلة في حب الوطن 7", url: "https://waten7.netlify.app/", icon: "❤️", className: "bank-arabic" },
+                        { name: "بنك أسئلة في حب الوطن 8", url: "https://waten8.netlify.app/", icon: "❤️", className: "bank-arabic" }
+                    ],
+                    "أمراض العصر": [
+                        { name: "امراض العصر 1", url: "https://zhymer1.netlify.app/", icon: "🏥", className: "bank-arabic" },
+                        { name: "أمراض العصر 2", url: "https://zhay2.netlify.app/", icon: "🏥", className: "bank-arabic" },
+                        { name: "أمراض العصر 3", url: "https://zhymer4.netlify.app/", icon: "🏥", className: "bank-arabic" },
+                        { name: "بنك أسئلة أمراض العصر 4", url: "https://zh6.netlify.app/", icon: "🏥", className: "bank-arabic" },
+                        { name: "بنك أسئلة أمراض العصر 5", url: "https://zhy8.netlify.app/", icon: "🏥", className: "bank-arabic" },
+                        { name: "بنك أسئلة أمراض العصر 6", url: "https://zhymer9.netlify.app/", icon: "🏥", className: "bank-arabic" },
+                        { name: "بنك أسئلة أمراض العصر 7", url: "https://zhymer10.netlify.app/", icon: "🏥", className: "bank-arabic" }
+                    ],
+                    "الإعلام الرقمي": [
+                        { name: "بنك أسئلة - نحن والإعلام", url: "https://rakmi1.netlify.app/", icon: "📱", className: "bank-arabic" },
+                        { name: "بنك أسئلة الإعلام الرقمي 2", url: "https://rakk3.netlify.app/", icon: "📱", className: "bank-arabic" },
+                        { name: "بنك أسئلة الإعلام الرقمي 3", url: "https://rakkk4.netlify.app/", icon: "📱", className: "bank-arabic" },
+                        { name: "بنك أسئلة الإعلام الرقمي 4", url: "https://rakkmi6.netlify.app/", icon: "📱", className: "bank-arabic" }
+                    ],
+                    "التعليم التقني بوابة المستقبل": [
+                        { name: "بنك أسئلة - التعليم التقني 1", url: "https://tak1.netlify.app/", icon: "🔮", className: "bank-arabic" },
+                        { name: "بنك أسئلة - التعليم التقني 3", url: "https://takk4.netlify.app/", icon: "🔮", className: "bank-arabic" },
+                        { name: "بنك أسئلة - التعليم التقني 4", url: "https://takani6.netlify.app/", icon: "🔮", className: "bank-arabic" },
+                        { name: "بنك أسئلة - التعليم التقني 6", url: "https://takkk7.netlify.app/", icon: "🔮", className: "bank-arabic" },
+                        { name: "بنك الأسئلة - التعليم التقني 7", url: "https://ttak9.netlify.app/", icon: "🔮", className: "bank-arabic" }
+                    ],
+                    "في رحاب القدس": [
+                        { name: "بنك أسئلة - في رحاب القدس", url: "https://rehabqdes.netlify.app/", icon: "🕌", className: "bank-arabic" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "بنك أسئلة وزاري ومكثف 1", url: "https://arabic111.netlify.app/", icon: "⭐", className: "bank-ministry" },
+                        { name: "بنك الأسئلة وزاري ومكثف 2", url: "https://arab111.netlify.app/", icon: "⭐", className: "bank-ministry" },
+                        { name: "بنك الأسئلة وزاري ومكثف 3", url: "https://araaab111.netlify.app/", icon: "⭐", className: "bank-ministry" },
+                        { name: "بنك الأسئلة وزاري ومكثف 4", url: "https://aaarabbb11.netlify.app/", icon: "⭐", className: "bank-ministry" },
+                        { name: "بنك الأسئلة وزاري ومكثف إضافي 1", url: "https://arabi111.netlify.app/", icon: "⭐", className: "bank-ministry" },
+                        { name: "بنك الأسئلة وزاري ومكثف إضافي 2", url: "https://mokthef.netlify.app/", icon: "⭐", className: "bank-ministry" },
+                        { name: "وزارة العربية لغتي", url: "https://arabb11wezara.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "اللغة الإنجليزية": {
+                    "Get the message": [
+                        { name: "Get the message 1", url: "https://eng11.netlify.app/", icon: "💬", className: "bank-english" },
+                        { name: "Get the message 2", url: "https://eng112.netlify.app/", icon: "💬", className: "bank-english" },
+                        { name: "Get the message 3", url: "https://eeng11.netlify.app/", icon: "💬", className: "bank-english" },
+                        { name: "Get the message 4", url: "https://enng11.netlify.app/", icon: "💬", className: "bank-english" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "أسئلة وزارة ومكثف", url: "https://eng111.netlify.app/", icon: "⭐", className: "bank-ministry" }
+                    ]
+                },
+                "التربية الإسلامية": {
+                    "واعتصموا بحبل الله جميعا": [
+                        { name: "واعتصموا بحبل الله جميعا", url: "https://esl11.netlify.app/", icon: "🕋", className: "bank-islamic" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات التربية الإسلامية", url: "https://estest1.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                }
+            },
+            "second": {
+                "الرياضيات المتقدم": {
+                    "المتطابقات والمعادلات المثلثية": [
+                        { name: "بنك أسئلة المعادلات 1", url: "https://ecua12.netlify.app/", icon: "θ", className: "bank-math" },
+                        { name: "بنك أسئلة المعادلات 2", url: "https://mathh12.netlify.app/", icon: "θ", className: "bank-math" },
+                        { name: "بنك أسئلة المعادلات 3", url: "https://educa12.netlify.app/", icon: "θ", className: "bank-math" }
+                    ],
+                    "التفاضل وتطبيقاته": [
+                        { name: "بنك أسئلة التفاضل 1", url: "https://mort12.netlify.app/", icon: "𝑑", className: "bank-math" },
+                        { name: "بنك أسئلة التفاضل 2", url: "https://tafadol12.netlify.app/", icon: "𝑑", className: "bank-math" },
+                        { name: "بنك أسئلة التفاضل 3", url: "https://maaath12.netlify.app/", icon: "𝑑", className: "bank-math" },
+                        { name: "بنك أسئلة التفاضل 4", url: "https://tafff12.netlify.app/", icon: "𝑑", className: "bank-math" },
+                        { name: "بنك أسئلة التفاضل 5", url: "https://taff122.netlify.app/", icon: "𝑑", className: "bank-math" },
+                        { name: "بنك أسئلة التفاضل 6", url: "https://ttfa12.netlify.app/", icon: "𝑑", className: "bank-math" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات الرياضيات المتقدم", url: "https://example.com/math-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "الفيزياء": {
+                    "الزخم الخطي والتصادمات": [
+                        { name: "بنك أسئلة الزخم الخطي 1", url: "https://tasadomat.netlify.app/", icon: "⚡", className: "bank-science" },
+                        { name: "بنك أسئلة الزخم الخطي 2", url: "https://tasadomat2.netlify.app/", icon: "⚡", className: "bank-science" },
+                        { name: "بنك أسئلة الزخم الخطي 3", url: "https://tasadomat3.netlify.app/", icon: "⚡", className: "bank-science" },
+                        { name: "بنك أسئلة الزخم الخطي 4", url: "https://tasadomat4.netlify.app/", icon: "⚡", className: "bank-science" },
+                        { name: "بنك أسئلة الزخم الخطي 5", url: "https://tasadoman5.netlify.app/", icon: "⚡", className: "bank-science" }
+                    ],
+                    "الحركة الدورانية": [
+                        { name: "بنك أسئلة الحركة الدورانية 1", url: "https://doran1.netlify.app/", icon: "🔄", className: "bank-science" },
+                        { name: "بنك أسئلة الحركة الدورانية 2", url: "https://dwaran2.netlify.app/", icon: "🔄", className: "bank-science" },
+                        { name: "بنك أسئلة الحركة الدورانية 3", url: "https://dwran3.netlify.app/", icon: "🔄", className: "bank-science" },
+                        { name: "بنك أسئلة الحركة الدورانية 4", url: "https://dwran4.netlify.app/", icon: "🔄", className: "bank-science" },
+                        { name: "بنك أسئلة الحركة الدورانية 5", url: "https://dwran5.netlify.app/", icon: "🔄", className: "bank-science" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات الفيزياء", url: "https://example.com/physics-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "الكيمياء": {
+                    "الكيمياء الحركية": [
+                        { name: "بنك أسئلة الكيمياء الحركية 1", url: "https://chim4.netlify.app/", icon: "⚗️", className: "bank-science" },
+                        { name: "بنك أسئلة الكيمياء الحركية 2", url: "https://chemstry412.netlify.app/", icon: "⚗️", className: "bank-science" },
+                        { name: "بنك أسئلة الكيمياء الحركية 3", url: "https://chimstry4.netlify.app/", icon: "⚗️", className: "bank-science" },
+                        { name: "بنك أسئلة الكيمياء الحركية - جديد", url: "https://harkya4.netlify.app/", icon: "⚗️", className: "bank-kinetic" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات الكيمياء", url: "https://example.com/chemistry-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "العلوم الحياتية": {
+                    "كيمياء الحياة": [
+                        { name: "كيمياء الحياة", url: "https://ayman19.netlify.app/", icon: "🧬", className: "bank-science" }
+                    ],
+                    "الوراثة": [
+                        { name: "بنك أسئلة الوراثة 1", url: "https://velvety-queijadas-0488d2.netlify.app/", icon: "🧬", className: "bank-science" },
+                        { name: "بنك أسئلة الوراثة 2", url: "https://werath123.netlify.app/", icon: "🧬", className: "bank-science" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات العلوم الحياتية", url: "https://wizara.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "علوم الأرض والبيئة": {
+                    "الوقود الأحفوري والبيئة": [
+                        { name: "بنك أسئلة الوقود الأحفوري والبيئة 1", url: "https://earthh1.netlify.app/", icon: "⛽", className: "bank-science" },
+                        { name: "بنك أسئلة الوقود الأحفوري والبيئة 2", url: "https://eearth2.netlify.app/", icon: "⛽", className: "bank-science" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات علوم الأرض والبيئة", url: "https://wizara.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "اللغة الإنجليزية": {
+                    "Identity": [
+                        { name: "بنك أسئلة Identity 1", url: "https://12eng.netlify.app/", icon: "👤", className: "bank-english" },
+                        { name: "بنك أسئلة Identity 2", url: "https://eng1321.netlify.app/", icon: "👤", className: "bank-english" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات اللغة الإنجليزية", url: "https://engshaml.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "التربية الإسلامية": {
+                    "علاقة الإنسان بربه": [
+                        { name: "بنك أسئلة علاقة الإنسان بربه 1", url: "https://essl1.netlify.app/", icon: "🕋", className: "bank-islamic" }
+                    ],
+                    "علاقه الانسان بربه فصل صاني": [
+                        { name: "بنك أسئلة علاقة الإنسان بربه - الفصل الثاني", url: "https://qahayman-blip.github.io/ooououu/", icon: "🕋", className: "bank-islamic", isNew: true }
+                    ],
+                    "علاقه الانسان بنفسه فصل ثاني": [
+                        { name: "بنك أسئلة علاقة الإنسان بنفسه - الفصل الثاني", url: "https://qahayman-blip.github.io/jklgy/", icon: "🧘", className: "bank-islamic", isNew: true }
+                    ],
+                    "علاقه الانسان بمن حوله فصل ثاني": [
+                        { name: "بنك أسئلة علاقة الإنسان بمن حوله - الفصل الثاني", url: "https://qahayman-blip.github.io/kjkj/", icon: "👥", className: "bank-islamic", isNew: true }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات التربية الإسلامية", url: "https://2008eslam.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "الجغرافيا": {
+                    "أشكال سطح الأرض": [
+                        { name: "بنك أسئلة أشكال سطح الأرض 1", url: "https://fantastic-puffpuff-be8cbc.netlify.app/", icon: "🗻", className: "bank-geography" },
+                        { name: "بنك أسئلة أشكال سطح الأرض 2", url: "https://aym12.netlify.app/", icon: "🗻", className: "bank-geography" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات الجغرافيا", url: "https://example.com/geography-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "علم النفس والاجتماع": {
+                    "مدخل إلى علم النفس ودراسة السلوك الفردي": [
+                        { name: "بنك أسئلة مدخل إلى علم النفس", url: "https://nafes1.netlify.app/", icon: "🧠", className: "bank-psychology" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات علم النفس والاجتماع", url: "https://example.com/psychology-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "كتاب الأدب": {
+                    "الأدب في العصر الجاهلي": [
+                        { name: "الأدب في العصر الجاهلي 1", url: "https://jahl12.netlify.app/", icon: "🏜️", className: "bank-literature" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات كتاب الأدب", url: "https://example.com/literature-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "كتاب النحو والصرف وموسيقا الشعر": {
+                    "المفعول المطلق": [
+                        { name: "بنك أسئلة المفعول المطلق", url: "https://motlak12.netlify.app/", icon: "📝", className: "bank-grammar" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة نحو", url: "https://wizaraarab1.netlify.app/", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                },
+                "الثقافة المالية": {
+                    "الدورة المحاسبية": [
+                        { name: "بنك أسئلة الدورة المحاسبية (قديم)", url: "https://moh12.netlify.app/", icon: "📊", className: "bank-finance" }
+                    ],
+                    "وزارة واختبارات": [
+                        { name: "وزارة واختبارات الثقافة المالية", url: "https://example.com/finance-ministry", icon: "🏛️", className: "bank-ministry" }
+                    ]
+                }
+            }
+        };
+        
+        let currentGrade = '', currentSubject = '', currentUnit = '';
+        
+        function goToHomePage() { 
+            document.getElementById('home-page').classList.remove('hidden'); 
+            document.getElementById('subjects-page').classList.add('hidden'); 
+            document.getElementById('units-page').classList.add('hidden'); 
+            document.getElementById('question-bank-page').classList.add('hidden'); 
+        }
+        
+        function selectGrade(grade) { currentGrade = grade; showSubjectsPage(); }
+        
+        function showSubjectsPage() {
+            document.getElementById('home-page').classList.add('hidden'); 
+            document.getElementById('subjects-page').classList.remove('hidden'); 
+            document.getElementById('units-page').classList.add('hidden'); 
+            document.getElementById('question-bank-page').classList.add('hidden');
+            const container = document.getElementById('subjects-container'); 
+            const title = document.getElementById('subjects-title'); 
+            const subtitle = document.getElementById('subjects-subtitle');
+            title.textContent = currentGrade === 'first' ? 'أول ثانوي - اختر المادة' : 'ثاني ثانوي - اختر المادة';
+            subtitle.textContent = 'اختر المادة التي تريد أداء الاختبار فيها';
+            container.innerHTML = '';
+            subjectsData[currentGrade].forEach(subject => {
+                const div = document.createElement('div'); 
+                div.className = `subject-circle ${subject.className}`; 
+                div.onclick = () => selectSubject(subject.name);
+                div.innerHTML = `<div class="subject-icon">${subject.icon}</div><div class="subject-title">${subject.name}</div>`;
+                container.appendChild(div);
+            });
+        }
+        
+        function selectSubject(subjectName) { currentSubject = subjectName; showUnitsPage(); }
+        
+        function showUnitsPage() {
+            document.getElementById('home-page').classList.add('hidden'); 
+            document.getElementById('subjects-page').classList.add('hidden'); 
+            document.getElementById('units-page').classList.remove('hidden'); 
+            document.getElementById('question-bank-page').classList.add('hidden');
+            const unitsList = document.getElementById('units-list'); 
+            const title = document.getElementById('units-title'); 
+            title.textContent = currentSubject;
+            unitsList.innerHTML = '';
+            const units = unitsData[currentGrade]?.[currentSubject] || [];
+            // فصل الوحدات الدائرية والمربعة
+            const circleUnits = units.filter(unit => !unit.isSquare && !unit.isPDF);
+            const squareUnits = units.filter(unit => unit.isSquare);
+            const pdfUnits = units.filter(unit => unit.isPDF);
+            
+            pdfUnits.forEach(unit => {
+                const unitDiv = document.createElement('div'); 
+                unitDiv.className = `unit-circle ${unit.className} float-animation glow-border`;
+                unitDiv.innerHTML = `<div class="unit-icon">📥</div><div class="unit-title glow-text">ملفات PDF</div>`;
+                unitDiv.onclick = () => window.open(unit.pdfUrl, '_blank');
+                unitsList.appendChild(unitDiv);
+            });
+            
+            circleUnits.forEach(unit => {
+                const unitDiv = document.createElement('div'); 
+                if(unit.isMinistry) {
+                    unitDiv.className = `unit-circle bank-ministry float-animation`;
+                    unitDiv.innerHTML = `<div class="ministry-badge">وزارة</div><div class="unit-icon">${unit.icon}</div><div class="unit-title">${unit.name}</div>`;
+                } else {
+                    unitDiv.className = `unit-circle ${unit.className} float-animation`;
+                    unitDiv.innerHTML = `<div class="unit-icon">${unit.icon}</div><div class="unit-title">${unit.name}</div>`;
+                }
+                if(unit.hasQuestionBank) unitDiv.onclick = () => showQuestionBank(unit.name);
+                else unitDiv.onclick = () => alert(`⚠️ بنك الأسئلة "${unit.name}" في طور التحديث\nسيتم إضافته قريباً بإذن الله`);
+                unitsList.appendChild(unitDiv);
+            });
+            
+            if(squareUnits.length > 0) {
+                const separator = document.createElement('div');
+                separator.style.width = '100%';
+                separator.style.textAlign = 'center';
+                separator.style.margin = '40px 0 20px 0';
+                separator.innerHTML = '<h2 style="color: var(--yellow-primary); border-bottom: 2px solid var(--yellow-primary); padding-bottom: 10px; display: inline-block;">📊 وحدات إضافية</h2>';
+                unitsList.appendChild(separator);
+                
+                squareUnits.forEach(unit => {
+                    const squareDiv = document.createElement('div');
+                    squareDiv.className = `square-unit ${unit.className} float-animation glow-border`;
+                    squareDiv.innerHTML = `<div class="square-icon-circle"><div class="square-unit-icon large-icon">${unit.icon}</div></div><div class="square-unit-title glow-text">${unit.name}</div>`;
+                    if(unit.hasQuestionBank) squareDiv.onclick = () => showQuestionBank(unit.name);
+                    else squareDiv.onclick = () => alert(`⚠️ بنك الأسئلة "${unit.name}" في طور التحديث`);
+                    unitsList.appendChild(squareDiv);
+                });
+            }
+        }
+        
+        function showQuestionBank(unitName) {
+            currentUnit = unitName;
+            document.getElementById('home-page').classList.add('hidden'); 
+            document.getElementById('subjects-page').classList.add('hidden'); 
+            document.getElementById('units-page').classList.add('hidden'); 
+            document.getElementById('question-bank-page').classList.remove('hidden');
+            document.getElementById('question-bank-title').textContent = `بنك أسئلة ${currentSubject}`;
+            document.getElementById('question-bank-unit').textContent = `بنك الأسئلة لوحدة: ${unitName}`;
+            const container = document.getElementById('question-bank-circles'); 
+            container.innerHTML = '';
+            const banks = questionBanks[currentGrade]?.[currentSubject]?.[unitName] || [];
+            if(banks.length > 0) {
+                banks.forEach(bank => {
+                    const a = document.createElement('a'); 
+                    a.href = bank.url; 
+                    a.target = '_blank'; 
+                    a.className = `question-bank-circle ${bank.className} float-animation`;
+                    if(bank.isNew) {
+                        a.innerHTML = `<div class="new-badge" style="position:absolute;top:8px;left:8px;background:#ff5252;color:white;font-size:0.7rem;padding:3px 8px;border-radius:12px;">جديد</div><div class="bank-icon">${bank.icon}</div><div class="bank-title">${bank.name}</div>`;
+                    } else {
+                        a.innerHTML = `<div class="bank-icon">${bank.icon}</div><div class="bank-title">${bank.name}</div>`;
+                    }
+                    container.appendChild(a);
+                });
+            } else {
+                container.innerHTML = `<div style="text-align:center;padding:40px;background:linear-gradient(135deg, var(--primary-dark), var(--accent-dark));border-radius:15px;border:2px solid var(--yellow-primary);">
+                    <div style="font-size:3rem;margin-bottom:20px;">🚀</div>
+                    <h3 style="color:var(--yellow-primary);margin-bottom:15px;">بنك الأسئلة قيد التطوير</h3>
+                    <p style="color:var(--gray-lighter);margin-bottom:20px;">بنك أسئلة الوحدة "${unitName}" في طور الإعداد</p>
+                    <p style="color:var(--white);font-weight:bold;">سيتم إضافته قريباً بإذن الله</p>
+                </div>`;
+            }
+        }
+        
+        function goToSubjectsPage() { showSubjectsPage(); }
+        function goToUnitsPage() { showUnitsPage(); }
+        
+        window.onload = () => { goToHomePage(); };
+    </script>
+</body>
+</html>
